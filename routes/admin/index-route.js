@@ -1,25 +1,15 @@
 const systemConfig = require("../../config/system");
-const authMiddleware = require("../../middlewares/admin/auth-middleware")
 const dashboardRoutes = require("./dashboard-route");
-const productRoutes = require("./product-route");
-const productCategoryRoutes = require("./product-category-route");
-const roleRoutes = require("./role-route");
-const accRoutes = require("./account-route");
-const authRoutes = require("./auth-route");
-const myAccRoutes = require("./my-account-route");
-const settingRoutes = require("./setting-route");
+const teacherRoutes = require("./teacher-route");
+const khoaRoutes = require("./khoa-route");
 
-const authController = require('../../controllers/admin/auth-controller')
+
+
 
 module.exports = (app) => {
     const PATH_ADMIN = systemConfig.prefixAdmin;
-    app.get(PATH_ADMIN, authController.login)
-    app.use(PATH_ADMIN + '/dashboard', authMiddleware.requireAuth, dashboardRoutes);
-    app.use(PATH_ADMIN + '/products', authMiddleware.requireAuth, productRoutes);
-    app.use(PATH_ADMIN + '/products-category' , authMiddleware.requireAuth, productCategoryRoutes);
-    app.use(PATH_ADMIN + '/roles', authMiddleware.requireAuth, roleRoutes);
-    app.use(PATH_ADMIN + '/accounts', authMiddleware.requireAuth, accRoutes);
-    app.use(PATH_ADMIN + '/auth', authRoutes);
-    app.use(PATH_ADMIN + '/my-account', authMiddleware.requireAuth, myAccRoutes);
-    app.use(PATH_ADMIN + '/settings', authMiddleware.requireAuth, settingRoutes);
+    app.use(PATH_ADMIN + '/dashboard', dashboardRoutes);
+    app.use(PATH_ADMIN + '/teacher', teacherRoutes);
+    app.use(PATH_ADMIN + '/khoa' , khoaRoutes);
+
 }

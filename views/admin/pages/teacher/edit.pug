@@ -1,0 +1,74 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+
+
+block main
+  h1.mb-4 Chỉnh sửa thông tin giáo viên
+  +alert-error(5000)
+  +alert-success(5000)
+
+  form(
+    action=`${prefixAdmin}/teacher/edit/${teacher._id}?_method=PATCH`,
+    id="form-edit-teacher",
+    method='POST',
+    enctype="multipart/form-data"
+    )
+
+    .form-group
+      label(for='title') Tên giáo viên *
+      input#title.form-control(type='text', name='title',value=teacher.title, required)
+
+    .form-group
+      label(for='khoa_id') Khoa *
+      select#clinic_id.form-control(name="khoa_id", required)
+          option(value="", disabled) -- Vui lòng chọn khoa --
+          if khoa && khoa.length > 0
+            each item in khoa
+              option(
+                value=item._id,
+                selected=(teacher.khoa_id && teacher.khoa_id.toString() == item._id.toString())
+              ) #{item.title}
+
+    .form-group
+      label(for='desc') Mô tả
+      textarea#desc.form-control.textarea-tinymce(rows='5', name='description', value=teacher.description) #{teacher.description}
+
+    .col-md-6
+      //- Upload ảnh
+      .form-group(upload-image)
+        label(for="thumbnail") Hình ảnh
+        input#thumbnail.form-control-file(type='file', name='thumbnail', accept="image/*", upload-image-input)
+        img(src=teacher.thumbnail, upload-image-preview, class="image-preview")
+        span(class="btn btn-danger btn-sm d-inline-block mt-2" upload-image-remove) Xóa ảnh
+        input(type="hidden", name="clearThumbnail", value="false")
+      //- Thứ tự
+      .form-group
+        label(for='position') Thứ tự
+        input#position.form-control(type='number', name='position', placeholder='Tự động sắp xếp nếu để trống', min='1')
+
+
+    .form-group.form-check.form-check-inline
+      input#status-active.form-check-input(
+        type='radio',
+        name='status',
+        value='active',
+        checked=(teacher.status=="active"?true:false)
+      )
+      label.form-check-label(for='status-active') Hoạt động
+
+    .form-group.form-check.form-check-inline
+      input#status-inactive.form-check-input(
+        type='radio',
+        name='status',
+        value='inactive',
+        checked=(teacher.status=="inactive"?true:false)
+      )
+      label.form-check-label(for='status-inactive') Dừng Hoạt động
+
+    div(class="form-group")
+      button.btn.btn-primary(type='submit') Cập nhật
+
+  
+  script(src='/admin/js/scripts.js')
+
+//- #là id, . là class

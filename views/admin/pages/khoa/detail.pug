@@ -1,0 +1,37 @@
+extends ../../layouts/default.pug
+
+block main
+    h1.page-title= khoa.title
+
+    .card
+        .card-body
+            .row 
+                .col-md-4
+                    if khoa.thumbnail
+                        img(src=khoa.thumbnail, alt=khoa.title, class="img-fluid rounded")
+                    else
+                        
+                        img(src="/uploads/logo-default.png", alt="Ảnh mặc định", class="img-fluid rounded")
+
+                //- CỘT BÊN PHẢI: HIỂN THỊ THÔNG TIN CHI TIẾT
+                .col-md-8
+                    //- Nút chỉnh sửa
+                    div.mb-4.text-right
+                        a(href=`${prefixAdmin}/khoa/edit/${khoa._id}` class="btn btn-warning") Chỉnh sửa thông tin
+                
+                //- Bảng thông tin chi tiết
+                table.table.table-bordered
+                    tbody
+                        tr
+                            th Trạng thái
+                            td
+                                if (khoa.status === "active")
+                                    span.badge-status.badge-status--active Hoạt động
+                                else
+                                    span.badge-status.badge-status--inactive Tạm ngưng
+                        tr
+                            th Mô tả
+                            td= khoa.description
+                        tr 
+                            th Vị trí thực tế
+                            td= khoa.viTri

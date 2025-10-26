@@ -1,0 +1,83 @@
+extends ../../layouts/default.pug
+include ../../mixins/filterStatus.pug
+include ../../mixins/search.pug
+include ../../mixins/pagination.pug
+include ../../mixins/form-change-multi.pug
+include ../../mixins/alert.pug
+include ../../mixins/sort.pug
+
+block main
+    +alert-success(5000)
+    +alert-error(5000)
+    .page-header
+        h1.page-title= pageTitle
+
+        .card.mb-3  
+            .card-header Danh sách giáo viên
+                .card-body 
+                    .row 
+                        .col-8 
+                            a(
+                                href=`${prefixAdmin}/teacher/create`
+                                class="btn btn-outline-success"
+                                ) + Thêm mới
+                        .col-4 
+                            +search(
+                                action=`${prefixAdmin}/teacher`,
+                                placeholder='Tìm kiếm tên giáo viên'
+                            )
+            
+        table.table.table-hover.table-bordered()
+            thead
+                tr
+                    th STT
+                    th Hình ảnh
+                    th Tên giáo viên
+                    th Khoa
+                    th Trạng thái
+                    th Hành động
+            tbody
+                each item, index in teacher
+                    tr
+                        td #{pagination.limitItems*(pagination.currentPage - 1)+(index+1)}
+                        td 
+                            img(src=item.thumbnail, alt=item.title, width='100px')
+                        td #{item.title}
+                        td #{item.khoa_id ? item.khoa_id.title : 'N/A'}
+                        td 
+                            if item.status == 'active'
+                                a.badge-status.badge-status--active(
+                                    href="javascript:;",
+                                    data-status="active",
+                                    data-id=item._id,
+                                    button-change-status
+                                ) Hoạt động
+                            else
+                                a.badge-status.badge-status--inactive(
+                                    href="javascript:;",
+                                    data-status="inactive",
+                                    data-id=item._id,
+                                    button-change-status
+                                ) Tạm ngưng
+                        td
+                            a.btn.btn-secondary.btn-sm(href=`${prefixAdmin}/teacher/detail/${item._id}`) Chi tiết
+                            a.btn.btn-warning.btn-sm(href=`${prefixAdmin}/teacher/edit/${item._id}`) Sửa
+                            button.btn.btn-danger.btn-sm(
+                                button-delete,
+                                data-id=item.id
+                            ) Xóa
+        +pagination(pagination)
+        // Form ẩn để thay đổi trạng thái
+        form#form-change-status(
+            action='',
+            method='POST',
+            data-path=`${prefixAdmin}/teacher/change-status`
+        )
+
+
+        form#form-delete-item(
+            action='',
+            method='POST',
+            data-path=`${prefixAdmin}/teacher/delete`
+        )
+    script(src='/admin/js/scripts.js') 

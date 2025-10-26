@@ -26,7 +26,7 @@ const { Server } = require("socket.io");
 
 require('dotenv').config()
 
-const route = require('./routes/client/index-route')
+//const route = require('./routes/client/index-route')
 const routeAdmin = require('./routes/admin/index-route')
 const systemConfig = require('./config/system')
 
@@ -35,6 +35,7 @@ database.connect()
 const app = express()
 const port = process.env.PORT
 
+//override with POST having ?_method=DELETE
 app.use(methodOverride('_method'))
 
 // parse application/x-www-form-urlencoded
@@ -46,7 +47,7 @@ app.use('/tinymce', express.static(path.join(__dirname, 'node_modules', 'tinymce
 
 //Tìm hiểu dirname là gì
 //Có thể là cấu trúc thư mục
-console.log(__dirname)
+//console.log(__dirname)
 
 app.set('views', `${__dirname}/views`)
 app.set('view engine', 'pug')
@@ -66,7 +67,7 @@ app.use(flash())
 app.locals.prefixAdmin = systemConfig.prefixAdmin
 app.locals.moment = moment
 
-route(app)
+//route(app)
 routeAdmin(app)
 
 app.use((req, res) => {

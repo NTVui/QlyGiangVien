@@ -1,0 +1,37 @@
+extends ../../layouts/default.pug
+
+block main
+    h1.page-title= teacher.title
+
+    .card
+        .card-body
+            .row 
+                .col-md-4
+                    if teacher.thumbnail
+                        img(src=teacher.thumbnail, alt=teacher.title, class="img-fluid rounded")
+                    else
+                        
+                        img(src="/upload/logo-default.png", alt="Ảnh mặc định", class="img-fluid rounded")
+
+                //- CỘT BÊN PHẢI: HIỂN THỊ THÔNG TIN CHI TIẾT
+                .col-md-8
+                    //- Nút chỉnh sửa
+                    div.mb-4.text-right
+                        a(href=`${prefixAdmin}/teacher/edit/${teacher._id}` class="btn btn-warning") Chỉnh sửa thông tin
+                
+                //- Bảng thông tin chi tiết
+                table.table.table-bordered
+                    tbody
+                        tr
+                            th Trạng thái
+                            td
+                                if (teacher.status === "active")
+                                    span.badge-status.badge-status--active Hoạt động
+                                else
+                                    span.badge-status.badge-status--inactive Tạm ngưng
+                        tr
+                            th Thuộc khoa
+                            td= teacher.khoa_id.title
+                        tr
+                            th Mô tả
+                            td= teacher.description

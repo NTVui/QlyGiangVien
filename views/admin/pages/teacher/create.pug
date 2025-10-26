@@ -1,0 +1,73 @@
+extends ../../layouts/default.pug
+include ../../mixins/alert.pug
+include ../../mixins/select-tree.pug
+
+
+block main
+  h1.mb-4 Thêm mới sản phẩm
+  +alert-error(5000)
+  form(
+    action=`${prefixAdmin}/teacher/create`,
+    id="form-create-teacher",
+    method='POST',
+    enctype="multipart/form-data"
+    )
+
+    .form-group
+      label(for='title') Tên giáo viên *
+      input#title.form-control(type='text', name='title', required)
+
+    .form-group
+      label(for="khoa_id") Thuộc khoa *
+      select#khoa_id.form-control(name="khoa_id", required)
+        option(value="", disabled, selected) -- Vui lòng chọn khoa --
+
+        //- Dùng vòng lặp để hiển thị các khoa
+        if khoa && khoa.length > 0
+          each item in khoa
+            option(value=item.id) #{item.title}
+
+    .form-group
+      label(for='desc') Mô tả
+      textarea#desc.form-control.textarea-tinymce(rows='5', name='description') 
+
+    .form-group(upload-image)
+      label(for="thumbnail") Hình ảnh
+      input#thumbnail.form-control-file(type='file', name='thumbnail', accept="image/*", upload-image-input)
+      img(src="", upload-image-preview, class="image-preview")
+      span(class="btn btn-danger btn-sm d-inline-block mt-2" upload-image-remove) Xóa ảnh
+    .form-group
+      label(for='position') Vị trí
+      input#position.form-control(
+        type='number',
+        name='position',
+        placeholder='Tự động tăng',
+        min='1'
+      )
+
+
+    .form-group.form-check.form-check-inline
+      input#status-active.form-check-input(
+        type='radio',
+        name='status',
+        value='active',
+        checked
+      )
+      label.form-check-label(for='status-active') Hoạt động
+
+    .form-group.form-check.form-check-inline
+      input#status-inactive.form-check-input(
+        type='radio',
+        name='status',
+        value='inactive',
+        
+      )
+      label.form-check-label(for='status-inactive') Dừng Hoạt động
+
+    div(class="form-group")
+      button.btn.btn-primary(type='submit') Tạo mới
+      a(href=`${pathAdmin}/teacher`, class="btn btn-secondary ml-2") Hủy
+  
+  
+
+//- input# lần lượt là id và class

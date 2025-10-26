@@ -813,3 +813,115 @@ hr {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
   40% { transform: scale(1); opacity: 1; }
 }
+
+
+/* 🧩 Khung người dùng */
+.box-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  max-width: 260px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.box-user:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+/* 🖼 Avatar */
+.inner-avatar img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+/* 📝 Thông tin */
+.inner-info {
+  flex: 1;
+  min-width: 0; /* tránh bị tràn */
+}
+.inner-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 🔘 Nút */
+.inner-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.inner-buttons .btn {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+
+/* Nếu có card ảnh */
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+
+
+
+/* Ban đầu: chỉ hiện nút kết bạn */
+.box-user [button-cancel-friend] {
+  display: none;
+}
+.box-user [button-add-friend] {
+  display: inline-block;
+}
+
+/* Khi thêm class .add (nghĩa là đã gửi lời mời) */
+.box-user.add [button-cancel-friend] {
+  display: inline-block;
+}
+.box-user.add [button-add-friend] {
+  display: none;
+}
+
+/* Mặc định: Ẩn nút "Đã xóa" */
+.box-user [button-deleted-friend] {
+  display: none;
+}
+
+/* Khi có class .refuse: ẩn Accept & Refuse, hiện Deleted */
+.box-user.refuse [button-accept-friend],
+.box-user.refuse [button-refuse-friend] {
+  display: none;
+}
+
+.box-user.refuse [button-deleted-friend] {
+  display: inline-block;
+}
+/* Ẩn nút khi chưa accepted */
+.box-user [button-accepted-friend] {
+  display: none;
+}
+
+/* Khi đã accepted */
+.box-user.accepted [button-accept-friend] {
+  display: none;
+}
+.box-user.accepted [button-refuse-friend] {
+  display: none;
+}
+.box-user.accepted [button-accepted-friend] {
+  display: inline-block;
+}
